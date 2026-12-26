@@ -34,18 +34,31 @@ public class Morpion {
         grille.placer(i, j, symbole);
     }
 
-    public static void main(String[] args) {
+    private static char partie() {
         Grille grille = new Grille();
         char symbole = 'X';
-        for (int tour = 0; tour < 9; tour++) {
+        while (true) {
             grille.afficher();
             jouerHumain(grille, symbole);
+            if (grille.aGagne(symbole)) {
+                grille.afficher();
+                System.out.println("Le joueur " + symbole + " a gagné !");
+                return symbole;
+            }
+            if (grille.estPleine()) {
+                grille.afficher();
+                System.out.println("Match nul.");
+                return 'N';
+            }
             if (symbole == 'X') {
                 symbole = 'O';
             } else {
                 symbole = 'X';
             }
         }
-        grille.afficher();
+    }
+
+    public static void main(String[] args) {
+        partie();
     }
 }

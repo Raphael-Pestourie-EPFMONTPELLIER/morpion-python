@@ -15,3 +15,5 @@ Java, NetBeans, Git, GitHub
 
 ## Partie à deux joueurs avec saisie contrôlée
 Ajout de la saisie et de l'alternance des joueurs
+
+## Détection de la victoire et du match nul

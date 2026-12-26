@@ -39,4 +39,29 @@ public class Grille {
     public void placer(int i, int j, char symbole) {
         cases[i][j] = symbole;
     }
+        public boolean aGagne(char s) {
+        for (int i = 0; i < 3; i++) {
+            if (cases[i][0] == s && cases[i][1] == s && cases[i][2] == s) {
+                return true;
+            }
+            if (cases[0][i] == s && cases[1][i] == s && cases[2][i] == s) {
+                return true;
+            }
+        }
+        if (cases[0][0] == s && cases[1][1] == s && cases[2][2] == s) {
+            return true;
+        }
+        return cases[0][2] == s && cases[1][1] == s && cases[2][0] == s;
+    }
+
+    public boolean estPleine() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (cases[i][j] == '.') {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 }
