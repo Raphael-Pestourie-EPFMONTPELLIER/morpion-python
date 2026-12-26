@@ -4,10 +4,6 @@
  */
 
 
-/**
- *
- * @author Raphael
- */
 package morpion;
 
 public class Grille {
@@ -32,6 +28,7 @@ public class Grille {
             System.out.println(texte);
         }
     }
+
     public boolean estLibre(int i, int j) {
         return cases[i][j] == '.';
     }
@@ -39,7 +36,8 @@ public class Grille {
     public void placer(int i, int j, char symbole) {
         cases[i][j] = symbole;
     }
-        public boolean aGagne(char s) {
+
+    public boolean aGagne(char s) {
         for (int i = 0; i < 3; i++) {
             if (cases[i][0] == s && cases[i][1] == s && cases[i][2] == s) {
                 return true;
@@ -63,5 +61,33 @@ public class Grille {
             }
         }
         return true;
+    }
+
+    public void jouerOrdi(char symbole) {
+        // 1) gagner si possible, 2) sinon bloquer le joueur X
+        char[] tests = {symbole, 'X'};
+        for (int t = 0; t < 2; t++) {
+            for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                    if (estLibre(i, j)) {
+                        cases[i][j] = tests[t];
+                        boolean gagne = aGagne(tests[t]);
+                        cases[i][j] = '.';
+                        if (gagne) {
+                            cases[i][j] = symbole;
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        // 3) sinon jouer au hasard
+        int i = (int) (Math.random() * 3);
+        int j = (int) (Math.random() * 3);
+        while (!estLibre(i, j)) {
+            i = (int) (Math.random() * 3);
+            j = (int) (Math.random() * 3);
+        }
+        cases[i][j] = symbole;
     }
 }

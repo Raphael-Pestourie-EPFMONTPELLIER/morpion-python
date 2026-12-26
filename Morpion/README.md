@@ -17,3 +17,9 @@ Java, NetBeans, Git, GitHub
 Ajout de la saisie et de l'alternance des joueurs
 
 ## Détection de la victoire et du match nul
+
+## Mode contre l'ordinateur
+
+## Score et possibilité de rejouer
+
+## Ajout du mode ordinateur et du score

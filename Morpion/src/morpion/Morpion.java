@@ -34,12 +34,16 @@ public class Morpion {
         grille.placer(i, j, symbole);
     }
 
-    private static char partie() {
+    private static char partie(boolean contreOrdi) {
         Grille grille = new Grille();
         char symbole = 'X';
         while (true) {
             grille.afficher();
-            jouerHumain(grille, symbole);
+            if (contreOrdi && symbole == 'O') {
+                grille.jouerOrdi(symbole);
+            } else {
+                jouerHumain(grille, symbole);
+            }
             if (grille.aGagne(symbole)) {
                 grille.afficher();
                 System.out.println("Le joueur " + symbole + " a gagné !");
@@ -59,6 +63,21 @@ public class Morpion {
     }
 
     public static void main(String[] args) {
-        partie();
+        System.out.print("Jouer contre l'ordinateur ? (o/n) : ");
+        boolean contreOrdi = clavier.nextLine().equals("o");
+        int scoreX = 0;
+        int scoreO = 0;
+        String rejouer = "o";
+        while (rejouer.equals("o")) {
+            char resultat = partie(contreOrdi);
+            if (resultat == 'X') {
+                scoreX = scoreX + 1;
+            } else if (resultat == 'O') {
+                scoreO = scoreO + 1;
+            }
+            System.out.println("Score : X = " + scoreX + " / O = " + scoreO);
+            System.out.print("Rejouer ? (o/n) : ");
+            rejouer = clavier.nextLine();
+        }
     }
 }
