@@ -32,4 +32,11 @@ public class Grille {
             System.out.println(texte);
         }
     }
+    public boolean estLibre(int i, int j) {
+        return cases[i][j] == '.';
+    }
+
+    public void placer(int i, int j, char symbole) {
+        cases[i][j] = symbole;
+    }
 }

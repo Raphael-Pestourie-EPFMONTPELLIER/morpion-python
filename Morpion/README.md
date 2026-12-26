@@ -12,3 +12,6 @@ Programmer un jeu de Morpion 3x3 et suivre son développement avec Git et GitHub
 
 ## Technologies utilisées
 Java, NetBeans, Git, GitHub
+
+## Partie à deux joueurs avec saisie contrôlée
+Ajout de la saisie et de l'alternance des joueurs
